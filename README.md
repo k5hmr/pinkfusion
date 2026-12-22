@@ -19,7 +19,7 @@ The theme has a Vimscript and a LUA version, the LUA version will be loaded auto
 ```lua
   -- lazy
    {
-    'kshmr1337/pinkfusion',
+    'k5hmr/pinkfusion',
     init = function()
       vim.g.pinkfusion_italic = 1
       vim.g.pinkfusion_transparent = 1
@@ -36,7 +36,7 @@ The theme has a Vimscript and a LUA version, the LUA version will be loaded auto
 
 ```lua
 return {
-	"kshmr1337/pinkfusion",
+	"k5hmr/pinkfusion",
 	lazy = false,
 	priority = 999,
 	config = function()
