@@ -14,24 +14,17 @@ if exists('g:pinkfusion_italic')
   let Italic = "italic"
 endif
 
-if exists('g:pinkfusion_transparent')
+if get(g:, 'pinkfusion_transparent', 0)
   let bg = "NONE"
   let bg2 = "NONE"
   let bg3 = "NONE"
   let bg4 = "NONE"
 else
-  if exists('g:pinkfusion_darker')
-    let bg =  "#1e1e2e"
-    let bg2 = "#313244"
-    let bg3 = "#1e1e2e"
-    let bg4 = "#181825"
-  else
-    let bg =  "#1e1e2e"
-    let bg2 = "#313244"
-    let bg3 = "#1e1e2e"
-    let bg4 = "#181825"
-  end
-end
+  let bg =  "#1e1e2e"
+  let bg2 = "#313244"
+  let bg3 = "#1e1e2e"
+  let bg4 = "#181825"
+endif
 let g:pinkfusion_italic = get(g:, 'pinkfusion_italic', 0)
 
 let Bold = ""
@@ -71,10 +64,10 @@ else
   hi GitSignsAddInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,underline cterm=Bold,undercurl guisp=#ff7a91
   hi GitSignsDeleteInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,strikethrough guisp=#ff5c7a
   hi GitSignsChangeInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,underline guisp=#ff99a8
-  hi GitGutterAdd guifg=#ff7a91 ctermfg=210 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterChange guifg=#ff5c7a ctermfg=204 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterDelete guifg=#e04f5f ctermfg=167 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterChangeDelete guifg=#d73442 ctermfg=161 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi GitGutterAdd guifg=#ff7a91 ctermfg=210 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi GitGutterChange guifg=#ff5c7a ctermfg=204 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi GitGutterDelete guifg=#e04f5f ctermfg=167 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi GitGutterChangeDelete guifg=#d73442 ctermfg=161 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi link jsParensIfElse cssProp
   hi link jsObjectKey cssProp
   hi link jsRepeat cssClassName
@@ -95,9 +88,9 @@ else
   hi jsExportDefault guifg=#ff7a91 ctermfg=210 gui=NONE cterm=NONE
   hi link jsExportDefaultGroup SpellCap
   hi link jsFrom jsReturn
-  hi ALEErrorSign guifg=#e04f5f ctermfg=167 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi ALEWarningSign guifg=#ff99a8 ctermfg=218 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi ALEInfoSign guifg=#ff7a91 ctermfg=210 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi ALEErrorSign guifg=#e04f5f ctermfg=167 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi ALEWarningSign guifg=#ff99a8 ctermfg=218 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi ALEInfoSign guifg=#ff7a91 ctermfg=210 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi link plug2 cssClassName
   hi plugH2 guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=Bold cterm=Bold
   hi link plugBracket cssProp
@@ -110,11 +103,11 @@ else
   hi link plugEdge cssClassName
   hi plugSha guifg=#ffb3b3 ctermfg=218 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi plugNotLoaded guifg=#f84555 ctermfg=197 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi TelescopeNormal guifg=#ff99a8 ctermfg=218 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopePromptBorder guifg=#ff5c7a ctermfg=204 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopeResultsBorder guifg=#ff4b66 ctermfg=197 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopePreviewBorder guifg=#ff7a91 ctermfg=210 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopeSelectionCaret guifg=#f84555 ctermfg=197 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi TelescopeNormal guifg=#ff99a8 ctermfg=218 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi TelescopePromptBorder guifg=#ff5c7a ctermfg=204 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi TelescopeResultsBorder guifg=#ff4b66 ctermfg=197 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi TelescopePreviewBorder guifg=#ff7a91 ctermfg=210 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi TelescopeSelectionCaret guifg=#f84555 ctermfg=197 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
   hi TelescopeSelection guifg=#ffb3b3 ctermfg=218 guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
   hi TelescopeMatching guifg=#ff4b66 ctermfg=197 gui=NONE cterm=NONE
   hi sqlStatement guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
@@ -167,9 +160,9 @@ else
   hi markdownCode guifg=#ffb3b3 ctermfg=218 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi link markdownEscape SpellCap
   hi link markdownError cssImportant
-  hi ClapPreview guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
+  exe 'hi ClapPreview guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
   hi ClapMatches guifg=#ff4b66 ctermfg=197 guibg=#45475a ctermbg=239 gui=Bold,undercurl,reverse cterm=Bold,undercurl,reverse guisp=#ff5c7a
-  hi ClapDisplay guifg=#f84555 ctermfg=197 guibg=bg ctermbg=234 gui=Bold,undercurl cterm=Bold,undercurl guisp=#ff4b66
+  exe 'hi ClapDisplay guifg=#f84555 ctermfg=197 guibg=' . bg . ' ctermbg=234 gui=Bold,undercurl cterm=Bold,undercurl guisp=#ff4b66'
   hi TSAnnotation guifg=#ff99a8 ctermfg=218 gui=NONE cterm=NONE
   hi TSAttribute guifg=#ff7a91 ctermfg=210 gui=NONE cterm=NONE
   hi TSCharacter guifg=#ff99a8 ctermfg=218 gui=NONE cterm=NONE
@@ -220,7 +213,7 @@ else
   hi link TSTitle SpecialKey
   hi TSLiteral guifg=#ffb3b3 ctermfg=218 gui=NONE cterm=NONE
   hi TSURI guifg=#ff7a91 ctermfg=210 gui=Italic cterm=Italic
-  hi TSCurrentScope guibg=bg ctermbg=234 gui=Bold cterm=Bold
+  exe 'hi TSCurrentScope guibg=' . bg . ' ctermbg=234 gui=Bold cterm=Bold'
   hi TSIdentifier guifg=#ffb3b3 ctermfg=218 gui=Bold cterm=Bold
   hi link TSNameSpace Function
   hi link pythonStatement Repeat
@@ -299,10 +292,10 @@ else
   hi link jsonQuote cssAttr
   hi link jsonNoise cssImportant
   hi DiagnosticError guifg=#e04f5f ctermfg=167 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignError guifg=#e04f5f ctermfg=167 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignError guifg=#e04f5f ctermfg=167 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi link DiagnosticErrorFloating DiagnosticError
   hi DiagnosticWarning guifg=#ff99a8 ctermfg=218 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignWarn guifg=#ff7a91 ctermfg=210 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignWarn guifg=#ff7a91 ctermfg=210 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi DiagnosticWarningFloating guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticVirtualTextError guifg=#e04f5f ctermfg=167 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticVirtualTextWarning guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
@@ -313,10 +306,10 @@ else
   hi link DiagnosticFloatingWarning DiagnosticWarning
   hi link DiagnosticFloatingInfo DiagnosticInfo
   hi link DiagnosticFloatingHint DiagnosticHint
-  hi DiagnosticSignInfo guifg=#ff5c7a ctermfg=204 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignInfo guifg=#ff5c7a ctermfg=204 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi DiagnosticInfo guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticHint guifg=#ff7a91 ctermfg=210 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignHint guifg=#ff99a8 ctermfg=218 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignHint guifg=#ff99a8 ctermfg=218 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi DiagnosticHintFloating guifg=#ff99a8 ctermfg=218 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi LspReferenceText guibg=#45475a ctermbg=239 gui=Bold,undercurl cterm=Bold,undercurl guisp=#ff99a8
   hi LspReferenceRead guifg=#ff7a91 ctermfg=210 gui=Bold,undercurl cterm=Bold,undercurl guisp=#ff99a8
@@ -391,40 +384,40 @@ else
   hi link FugitiveblameUncommitted cssImportant
   hi link FugitiveblameTime cssClassName
   hi link FugitiveblameNotCommittedYet jsonNumber
-  hi Normal guifg=#ff99a8 ctermfg=218 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi NormalFloat guifg=#ffb3b3 ctermfg=218 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi NormalNC guifg=#ff99a8 ctermfg=218 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi FloatBorder guifg=#ff5c7a ctermfg=204 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi LineNr guifg=#ff5c7a ctermfg=204 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi Normal guifg=#ff99a8 ctermfg=218 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi NormalFloat guifg=#ffb3b3 ctermfg=218 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
+  exe 'hi NormalNC guifg=#ff99a8 ctermfg=218 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
+  exe 'hi FloatBorder guifg=#ff5c7a ctermfg=204 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
+  exe 'hi LineNr guifg=#ff5c7a ctermfg=204 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
   hi CursorLine guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239 gui=Bold cterm=Bold
   hi CursorLineSign guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239 gui=Bold cterm=Bold
-  hi CursorLineNr guifg=#ff99a8 ctermfg=218 guibg=bg3 ctermbg=234 gui=Bold cterm=Bold
+  exe 'hi CursorLineNr guifg=#ff99a8 ctermfg=218 guibg=' . bg3 . ' ctermbg=234 gui=Bold cterm=Bold'
   hi ColorColumn guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
   hi Cursor guibg=#ff99a8 ctermbg=218 gui=NONE cterm=NONE
   hi CursorIM guifg=#ff99a8 ctermfg=218 guibg=#f84555 ctermbg=197 gui=NONE cterm=NONE
   hi CursorColumn guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
   hi Directory guifg=#ff99a8 ctermfg=218 gui=NONE cterm=NONE
   hi DiffAdd guifg=NONE ctermfg=NONE guibg=#313244 ctermbg=236 gui=Bold cterm=Bold
-  hi DiffChange guifg=NONE ctermfg=NONE guibg=bg2 ctermbg=236 gui=Bold cterm=Bold
+  exe 'hi DiffChange guifg=NONE ctermfg=NONE guibg=' . bg2 . ' ctermbg=236 gui=Bold cterm=Bold'
   hi DiffDelete guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239
   hi DiffText guifg=NONE ctermfg=NONE guibg=#313244 ctermbg=236 gui=Bold,Italic,underline cterm=Bold,Italic,underline
   hi ErrorMsg guifg=#e04f5f ctermfg=167 guibg=NONE ctermbg=NONE gui=Bold cterm=Bold
   hi VertSplit guifg=#ff4b66 ctermfg=197 gui=NONE cterm=NONE
-  hi Folded guifg=#ff4b66 ctermfg=197 guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
-  hi FoldColumn guifg=#d73442 ctermfg=161 guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
-  hi SignColumn guifg=NONE ctermfg=NONE guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
+  exe 'hi Folded guifg=#ff4b66 ctermfg=197 guibg=' . bg4 . ' ctermbg=233 gui=NONE cterm=NONE'
+  exe 'hi FoldColumn guifg=#d73442 ctermfg=161 guibg=' . bg4 . ' ctermbg=233 gui=NONE cterm=NONE'
+  exe 'hi SignColumn guifg=NONE ctermfg=NONE guibg=' . bg4 . ' ctermbg=233 gui=NONE cterm=NONE'
   hi IncSearch guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239 gui=Bold,undercurl,Italic cterm=Bold,undercurl,Italic guisp=#ff7a91
   hi MatchParen guifg=#ff4b66 ctermfg=197 guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,undercurl guisp=#ff7a91
   hi ModeMsg guifg=#ff7a91 ctermfg=210 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi MoreMsg guifg=#f84555 ctermfg=197 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi NonText guifg=#9399b2 ctermfg=246 gui=NONE cterm=NONE
-  hi PMenu guifg=#ff99a8 ctermfg=218 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi PMenu guifg=#ff99a8 ctermfg=218 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi PMenuSel guifg=#ff99a8 ctermfg=218 guibg=#45475a ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PMenuKind guifg=#ff99a8 ctermfg=218 guibg=#45475a ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PMenuExtra guifg=#ff5c7a ctermfg=204 guibg=#45475a ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PmenuSbar guifg=NONE ctermfg=NONE guibg=#9399b2 ctermbg=246 gui=NONE cterm=NONE
   hi PmenuThumb guifg=NONE ctermfg=NONE guibg=#f84555 ctermbg=197 gui=NONE cterm=NONE
-  hi MsgArea guifg=#ff99a8 ctermfg=218 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi MsgArea guifg=#ff99a8 ctermfg=218 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
   hi Question guifg=#ff4b66 ctermfg=197 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi Search guifg=NONE ctermfg=NONE guibg=#45475a ctermbg=239 gui=Bold,underline,Italic cterm=Bold,underline,Italic guisp=#ff4b66
   hi SpecialKey guifg=#ff7a91 ctermfg=210 gui=NONE cterm=NONE
@@ -433,15 +426,15 @@ else
   hi SpellRare guifg=#ff7a91 ctermfg=210 guibg=NONE ctermbg=NONE gui=undercurl cterm=undercurl guisp=#ff7a91
   hi StatusLine guifg=#ff99a8 ctermfg=218 guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
   hi StatusLineNC guifg=#ff4b66 ctermfg=197 guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
-  hi TabLine guifg=#ff5c7a ctermfg=204 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi TabLine guifg=#ff5c7a ctermfg=204 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
   hi TabLineFill guifg=#d73442 ctermfg=161 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi TabLineSel guifg=#ff5c7a ctermfg=204 guibg=NONE ctermbg=NONE gui=underline cterm=underline
   hi Title guifg=#ff99a8 ctermfg=218 gui=Bold cterm=Bold
   hi Visual guibg=#45475a ctermbg=239 gui=NONE cterm=NONE
   hi VisualNOS guifg=#9399b2 ctermfg=246 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi WarningMsg guifg=#f84555 ctermfg=197 gui=undercurl cterm=undercurl guisp=#e04f5f
-  hi WildMenu guifg=#ff4b66 ctermfg=197 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi EndOfBuffer guifg=#9399b2 ctermfg=246 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi WildMenu guifg=#ff4b66 ctermfg=197 guibg=' . bg . ' ctermbg=234 gui=NONE cterm=NONE'
+  exe 'hi EndOfBuffer guifg=#9399b2 ctermfg=246 guibg=' . bg3 . ' ctermbg=234 gui=NONE cterm=NONE'
   hi Comment guifg=#ff99a8 ctermfg=218 gui=Italic cterm=Italic
   hi Constant guifg=#ffb3b3 ctermfg=218 gui=NONE cterm=NONE
   hi String guifg=#ff99a8 ctermfg=218 gui=NONE cterm=NONE
@@ -509,9 +502,9 @@ else
   hi link typescriptUnaryOp cssImportant
   hi link typescriptBranch Statement
   hi link pugJavascriptOutputChar jsonNumber
-  hi fzf1 guifg=#ff7a91 ctermfg=210 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi fzf2 guifg=#ff99a8 ctermfg=218 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi fzf3 guifg=#e04f5f ctermfg=167 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
+  exe 'hi fzf1 guifg=#ff7a91 ctermfg=210 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
+  exe 'hi fzf2 guifg=#ff99a8 ctermfg=218 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
+  exe 'hi fzf3 guifg=#e04f5f ctermfg=167 guibg=' . bg2 . ' ctermbg=236 gui=NONE cterm=NONE'
   hi link NERDTreeHelp cssAttr
   hi link NERDTreeHelpKey cssClassName
   hi link NERDTreeHelpCommand jsonNumber
@@ -577,15 +570,15 @@ if has('terminal')
   \ "#ff99a8",
   \ "#ff99a8",
   \ "#ff99a8",
-  \ "#313244",
-  \ "#1e1e2e",
+  \ "#ff99a8",
+  \ "#585b70",
   \ "#f84555",
   \ "#ffb3b3",
   \ "#ffb3b3",
   \ "#ff4b66",
   \ "#ffb3b3",
   \ "#ff5c7a",
-  \ "#ff99a8"
+  \ "#ffb3b3"
   \ ]
 endif
 
@@ -599,13 +592,13 @@ if has('nvim')
   let g:terminal_color_4 = "#ff99a8"
   let g:terminal_color_5 = "#ff99a8"
   let g:terminal_color_6 = "#ff99a8"
-  let g:terminal_color_7 = "#313244"
-  let g:terminal_color_8 = "#1e1e2e"
+  let g:terminal_color_7 = "#ff99a8"
+  let g:terminal_color_8 = "#585b70"
   let g:terminal_color_9 = "#f84555"
   let g:terminal_color_10 = "#ffb3b3"
   let g:terminal_color_11 = "#ffb3b3"
   let g:terminal_color_12 = "#ff4b66"
   let g:terminal_color_13 = "#ffb3b3"
   let g:terminal_color_14 = "#ff5c7a"
-  let g:terminal_color_15 = "#ff99a8"
+  let g:terminal_color_15 = "#ffb3b3"
 endif
